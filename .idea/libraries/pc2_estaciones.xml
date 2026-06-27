@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="pc2_estaciones">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Tablero.zip!/" />
+      <root url="jar://$PROJECT_DIR$/EstacionServer.zip!/" />
+      <root url="jar://$PROJECT_DIR$/Sender.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

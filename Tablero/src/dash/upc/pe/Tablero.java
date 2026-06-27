@@ -5,7 +5,9 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.apache.http.util.EntityUtils;
-
+import java.lang.reflect.Type;
+import java.util.List;
+import com.google.gson.reflect.TypeToken;
 import com.google.gson.Gson;
 
 import static spark.Spark.*;
@@ -23,35 +25,44 @@ import static spark.Spark.*;
  * El metodo consumeWebService(...) ya esta implementado y se puede reutilizar.
  */
 public class Tablero {
-
-	// EstacionServer corre por defecto en el puerto 4567
-	private static final String BASE = "http://127.0.0.1:4567";
-
+	// Host de EstacionServer. Por defecto 127.0.0.1 (ejecucion local).
+// En Docker se inyecta con la variable SERVIDOR_HOST (p.ej. "estacionserver").
+	private static final String HOST =
+			System.getenv().getOrDefault("SERVIDOR_HOST", "127.0.0.1");
+	private static final String BASE = "http://" + HOST + ":4567";
 	public static void main(String[] args) {
 		System.out.println("Tablero:");
 		System.out.println(getCurrentTimeStamp());
+		System.out.println("Consumiendo EstacionServer en: " + BASE);
 		port(8080);
-
-		get("/panel", (req, res) -> {
+		Gson gson = new Gson();
+		Type tipoLista = new TypeToken<List<Lectura>>() {}.getType();
+		get("/panel", (req, res)-> {
 			res.type("text/html");
 			String url = BASE + "/lecturas";
 			String cadena = consumeWebService(url);
-			// TODO (Pregunta 1): convertir 'cadena' (JSON) a un objeto Lectura con Gson
-			//   y devolver un resumen HTML con: estacion, ciudad, temperatura y estado.
-			//   Pista: Gson gson = new Gson();
-			//          Lectura l = gson.fromJson(cadena, Lectura.class);
-			return "TODO: mostrar el resumen de la lectura consumida desde " + url;
+			List<Lectura> lecturas = gson.fromJson(cadena, tipoLista);
+			StringBuilder sb = new StringBuilder();
+			sb.append("<h3>Total de lecturas recibidas:")
+					.append(lecturas.size())
+					.append("</h3>");
+			int i = 1;
+			for (Lectura l : lecturas) {
+				sb.append("<hr>")
+						.append("#").append(i++).append(" ")
+						.append("Estacion: ").append(l.estacion).append("<br>")
+						.append("Ciudad: ").append(l.ciudad).append("<br>")
+						.append("Temperatura: ").append(l.temperatura).append("<br>")
+						.append("Estado: ").append(l.estado).append("<hr>");
+			}
+			return sb.toString();
 		});
-
-		get("/panelhtml", (req, res) -> {
+		get("/panelhtml", (req, res)-> {
 			res.type("text/html");
 			String url = BASE + "/reporte";
-			// TODO (Pregunta 1): consumir 'url' y devolver el HTML recibido.
-			return "TODO: mostrar el reporte HTML consumido desde " + url;
+			return consumeWebService(url);
 		});
 	}
-
-	/** Consume un servicio web por GET y devuelve la respuesta como texto. (COMPLETO) */
 	private static String consumeWebService(String url) {
 		try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
 			HttpGet request = new HttpGet(url);
@@ -61,7 +72,7 @@ public class Tablero {
 			return result;
 		} catch (Exception e) {
 			e.printStackTrace();
-			return "Error al consumir el servicio web:  " + url;
+			return "Error al consumir el servicio web: " + url;
 		}
 	}
 

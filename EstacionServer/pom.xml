@@ -18,7 +18,11 @@
 			<artifactId>gson</artifactId>
 			<version>2.10</version>
 		</dependency>
-
+		<dependency>
+			<groupId>com.github.javafaker</groupId>
+			<artifactId>javafaker</artifactId>
+			<version>1.0.2</version>
+		</dependency>
 		<!-- TODO (Pregunta 3): agregar aqui la dependencia de la libreria Faker
 		     (com.github.javafaker : javafaker) para generar datos. -->
 	</dependencies>
@@ -38,6 +42,26 @@
 				<configuration>
 					<release>21</release>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.6.0</version>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals><goal>shade</goal></goals>
+						<configuration>
+							<transformers>
+								<transformer
+										implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<mainClass>server.upc.pe.EstacionServer</mainClass> <!-- Tablero:
+dash.upc.pe.Tablero-->
+								</transformer>
+							</transformers>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

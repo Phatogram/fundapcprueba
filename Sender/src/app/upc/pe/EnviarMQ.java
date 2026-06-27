@@ -28,7 +28,9 @@ public class EnviarMQ {
 			// TODO (Pregunta 1): crear un TextMessage con 'mensaje' y enviarlo con el productor.
 			//   Pista: TextMessage tm = session.createTextMessage(mensaje);
 			//          productor.send(tm);
-
+// COMPLETADO (Pregunta 1):
+			TextMessage tm = session.createTextMessage(mensaje);
+			productor.send(tm);
 			session.close();
 			connection.close();
 			System.out.println("Mensaje procesado.");

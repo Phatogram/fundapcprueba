@@ -13,21 +13,18 @@ public class Lectura {
 	public String humedad;
 	public String presion;
 	public String fechahora;
-	public String estado;     // NORMAL / ALERTA
+	public String estado; // NORMAL / ALERTA
 	public String subject;
 	public String htmlString;
-
 	public void procesaDatos() {
 		Lector lector = new Lector();
 		String cadena = lector.plantilla("PlantillaReporte.html");
-
 		cadena = cadena.replace("$estacion", this.estacion);
 		cadena = cadena.replace("$ciudad", this.ciudad);
 		cadena = cadena.replace("$temperatura", this.temperatura);
 		cadena = cadena.replace("$humedad", this.humedad);
-		// TODO (Pregunta 1): faltan reemplazar dos campos de la plantilla
-		//                    ($presion y $fechahora). Complete las dos lineas.
-
+		cadena = cadena.replace("$presion", this.presion); // COMPLETADO (Pregunta 1)
+		cadena = cadena.replace("$fechahora", this.fechahora); // COMPLETADO (Pregunta 1)
 		this.htmlString = cadena;
 	}
 }

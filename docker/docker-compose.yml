@@ -1,0 +1,29 @@
+services:
+# Broker de mensajeria (para Sender / EnviarLecturas.py)
+ activemq:
+  image: rmohr/activemq:5.15.9
+  container_name: activemq
+  ports:
+    - "61616:61616" # OpenWire (Sender.java)
+    - "61613:61613" # STOMP (EnviarLecturas.py)
+    - "8161:8161" # consola web (admin/admin)
+   # Servicio que genera las 100 lecturas con Faker
+ estacionserver:
+  build:
+   context: ../EstacionServer
+   dockerfile: ../docker/Dockerfile.estacion
+  container_name: estacionserver
+  ports:
+    - "4567:4567"
+  # Tablero que consume y verifica las lecturas
+ tablero:
+  build:
+   context: ../Tablero
+   dockerfile: ../docker/Dockerfile.tablero
+  container_name: tablero
+  environment:
+     - SERVIDOR_HOST=estacionserver
+  ports:
+    - "8080:8080"
+  depends_on:
+    - estacionserver
