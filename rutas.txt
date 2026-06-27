@@ -1,0 +1,3 @@
+# Sites considerados SISTEMAS EXTERNOS para el diagrama C4 (Pregunta 2)
+https://api.open-meteo.com/v1/forecast
+tcp://localhost:61616

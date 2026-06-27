@@ -1,0 +1,44 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>EstacionServer</groupId>
+	<artifactId>EstacionServer</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>EstacionServer</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.sparkjava</groupId>
+			<artifactId>spark-core</artifactId>
+			<version>2.9.4</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>2.10</version>
+		</dependency>
+
+		<!-- TODO (Pregunta 3): agregar aqui la dependencia de la libreria Faker
+		     (com.github.javafaker : javafaker) para generar datos. -->
+	</dependencies>
+
+	<build>
+		<sourceDirectory>src</sourceDirectory>
+
+		<!-- TODO (Pregunta 1): este pom compila pero NO genera un JAR ejecutable.
+		     Falta configurar el empaquetado (maven-shade-plugin con la mainClass
+		     server.upc.pe.EstacionServer) para poder ejecutar el servicio con
+		     'java -jar' desde consola. Complete el build con dicho plugin. -->
+
+		<plugins>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.13.0</version>
+				<configuration>
+					<release>21</release>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

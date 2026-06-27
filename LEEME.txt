@@ -1,0 +1,39 @@
+==========================================================================
+ PRACTICA CALIFICADA 2 - MONITOR DE ESTACIONES METEOROLOGICAS
+ Proyectos BASE (incompletos). El alumno debe COMPLETAR lo que falta.
+==========================================================================
+
+CONTENIDO DEL PAQUETE
+---------------------
+  EstacionServer.zip   Servicio que publica las lecturas (SparkJava, :4567)
+  Tablero.zip          Consume EstacionServer y muestra las lecturas (:8080)
+  Sender.zip           Publica mensajes a ActiveMQ (mensajeria)
+  PlantillaReporte.html  Plantilla del reporte con campos personalizados
+  DescargaClima.py     (COMPLETO) consulta una API externa de clima
+  EnviarLecturas.py    (BASE) envia lecturas a ActiveMQ con Faker
+  requirements.txt     Dependencias de Python
+  rutas.txt            Sites considerados sistemas externos (para el C4)
+
+QUE FALTA COMPLETAR (busque los comentarios // TODO y # TODO)
+-------------------------------------------------------------
+Pregunta 1 (entorno de ejecucion):
+  - EstacionServer: completar generaData(), los endpoints /lecturas y /reporte,
+    y los reemplazos faltantes en Lectura.procesaDatos().
+  - Tablero: completar los endpoints /panel y /panelhtml.
+  - Sender: completar el envio del TextMessage.
+  - pom.xml de EstacionServer y Tablero: configurar el empaquetado para
+    generar un JAR EJECUTABLE (no viene configurado).
+  - Crear los archivos de Docker (Dockerfile + docker-compose) para levantar
+    el escenario Java.
+
+Pregunta 3 (generacion de datos):
+  - Agregar la dependencia Faker al pom de EstacionServer.
+  - Generar 100 lecturas con estaciones, ciudades y valores DISTINTOS.
+  - Completar EnviarLecturas.py con datos generados por Faker.
+
+IMPORTANTE
+----------
+  - PlantillaReporte.html debe estar en el directorio desde donde se ejecuta
+    EstacionServer (se lee con ruta relativa).
+  - Levante SIEMPRE EstacionServer antes que Tablero (Tablero lo consume).
+==========================================================================
